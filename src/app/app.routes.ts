@@ -5,4 +5,5 @@ import { DetailsComponent } from './studies/pages/details/details.component';
 export const routes: Routes = [
   { path: '', component: DashBoardComponent },
   { path: 'details', component: DetailsComponent },
+  { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
