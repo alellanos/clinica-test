@@ -1,0 +1,88 @@
+<div class="dash-board" [ngStyle]="{ height: notResult() ? '100%' : 'inherit' }">
+    <header class="sticky">
+        <h2 class="title">Estudios</h2>
+        <mat-form-field appearance="outline" class="search">
+            <mat-label>Filtrar resultados</mat-label>
+            <input matInput [formControl]="filterCtrl" placeholder="Título, NCT, fase, estado o condición">
+            <mat-icon matSuffix *ngIf="!hasValueForSearch()">search</mat-icon>
+            <mat-icon matSuffix *ngIf="hasValueForSearch()" (click)="resetSearch()"
+                class="icon-delete">delete</mat-icon>
+        </mat-form-field>
+        <section class="list-folow">
+            <mat-accordion>
+                <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Mis Ensayos Seguidos - Cantidad: {{totalFollows()}}</mat-panel-title>
+                        <!-- <mat-panel-description>
+                            Lista de estudio en seguimiento {{panelOpenState() ? 'open' : 'closed'}}
+                        </mat-panel-description> -->
+                    </mat-expansion-panel-header>
+                    <section class="list">
+                        <mat-card class="card" *ngFor="let row of studiesFollow()" (click)="redirecToDetails(row)">
+                            <mat-card-header>
+                                <mat-card-title class="line-clamp">{{ row.title }}</mat-card-title>
+                                <mat-card-subtitle>NCT: {{ row.nctId }}</mat-card-subtitle>
+                            </mat-card-header>
+
+                            <mat-card-content>
+                                <div class="chips">
+                                    <mat-chip-set>
+                                        <mat-chip>{{ row.phase || 'N/A' }}</mat-chip>
+                                        <mat-chip>{{ row.status }}</mat-chip>
+                                    </mat-chip-set>
+                                </div>
+                                <div class="cond">
+                                    <mat-icon>medication</mat-icon>
+                                    <span class="line-clamp-2">{{ row.condition }}</span>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    </section>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </section>
+    </header>
+
+
+    <section class="empty" *ngIf="notResult()">
+        <p>No se encontraron resultados para "<strong>{{ filterCtrl.value }}</strong>".</p>
+        <button mat-stroked-button (click)="searchInAPI()" [disabled]="loading()">Buscar en toda la base de
+            datos</button>
+    </section>
+    <section class="list" [class.loading]="loading()">
+
+        <mat-card class="card" *ngFor="let row of filtered()">
+            <section class="card-hand" (click)="redirecToDetails(row)">
+                <mat-card-header>
+                    <mat-card-title class="line-clamp">{{ row.title }}</mat-card-title>
+                    <mat-card-subtitle>NCT: {{ row.nctId }}</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content >
+                    <div class="chips">
+                        <mat-chip-set>
+                            <mat-chip>{{ row.phase || 'N/A' }}</mat-chip>
+                            <mat-chip>{{ row.status }}</mat-chip>
+                        </mat-chip-set>
+                    </div>
+                    <div class="cond">
+                        <mat-icon>medication</mat-icon>
+                        <span class="line-clamp-2">{{ row.condition }}</span>
+                    </div>
+                </mat-card-content>
+            </section>
+            <div class="follow">
+                <mat-icon [ngStyle]="{ color: row.follow ? 'green' : '#0078d3' }"
+                    (click)="addToFolow(row)">visibility</mat-icon>
+            </div>
+        </mat-card>
+
+        <div class="spinner" *ngIf="loading()">
+            <mat-spinner diameter="36"></mat-spinner>
+        </div>
+    </section>
+
+    <div class="more" *ngIf="!notResult() && nextToken()">
+        <button mat-stroked-button (click)="loadMore()" [disabled]="loading()">Cargar más</button>
+    </div>
+</div>

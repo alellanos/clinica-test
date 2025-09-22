@@ -1,0 +1,130 @@
+<div class="details p-4 max-w-5xl mx-auto">
+    <button mat-button (click)="back()">
+        <mat-icon>arrow_back</mat-icon>
+        Volver a la pantalla principal
+    </button>
+
+    <ng-container *ngIf="loading(); else content">
+        <div class="flex items-center justify-center py-16">
+            <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+        </div>
+    </ng-container>
+
+    <ng-template #content>
+        <mat-card class="mb-4">
+            <mat-card-header>
+                <mat-card-title>{{ this.study()?.title }}</mat-card-title>
+                <mat-card-subtitle >NCT: {{ study()?.nctId }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content class="space-y-2 content-padding">
+                <div *ngIf="briefSummary()" class="content-padding">
+                    <strong>Resumen breve:</strong>
+                    <div [innerHTML]="briefSummary()"></div>
+                </div>
+                <div *ngIf="detailedDescription()" class="content-padding">
+                    <strong>Descripción detallada:</strong>
+                    <div [innerHTML]="detailedDescription()"></div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <section class="content-data-person">
+            <!-- Criterios de elegibilidad -->
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Criterios de elegibilidad</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="content-padding" *ngIf="study()?.eligibilityCriteria; else noElig" [innerHTML]="study()?.eligibilityCriteria">
+                    </div>
+                    <ng-template #noElig>—</ng-template>
+
+                    <mat-divider class="my-3"></mat-divider>
+
+                    <section class="content-responsive">
+                        <span class="item-timeline" *ngIf="study()?.sex">
+                            <mat-icon matListIcon>person</mat-icon>
+                            <div matLine>Sexo: {{ study()?.sex }}</div>
+                        </span>
+
+                        <span class="item-timeline" *ngIf="study()?.minimumAge">
+                            <mat-icon matListIcon>straighten</mat-icon>
+                            <div matLine>Edad mínima: {{ study()?.minimumAge }}</div>
+                        </span>
+
+                        <span class="item-timeline" *ngIf="study()?.maximumAge">
+                            <mat-icon matListIcon>straighten</mat-icon>
+                            <div matLine>Edad máxima: {{ study()?.maximumAge }}</div>
+                        </span>
+                    </section>
+
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Timeline / Cronograma -->
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Timeline / Cronograma</mat-card-title>
+                </mat-card-header>
+                <mat-card-content class="content-responsive">
+                    <span class="item-timeline">
+                        <mat-icon matListIcon>info</mat-icon>
+                        <div matLine>Estado: {{ study()?.overallStatus || '—' }}</div>
+                    </span>
+                    <span class="item-timeline">
+                        <mat-icon matListIcon>flag</mat-icon>
+                        <div matLine>Fecha de inicio: {{ study()?.startDate }}</div>
+                    </span>
+                    <span class="item-timeline">
+                        <mat-icon matListIcon>assignment_turned_in</mat-icon>
+                        <div matLine>Primary completion: {{ study()?.primaryCompletionDate }}</div>
+                    </span>
+                    <span class="item-timeline">
+                        <mat-icon matListIcon>event_available</mat-icon>
+                        <div matLine>Completion: {{ study()?.completionDate }}</div>
+                    </span>
+                </mat-card-content>
+            </mat-card>
+
+            <section class="content-responsive">
+                <!-- Ubicaciones -->
+                <mat-card class="lg:col-span-2">
+                    <mat-card-header>
+                        <mat-card-title>Ubicaciones</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <ng-container *ngIf="study()?.locations?.length; else noLocs">
+                            <span class="item-timeline" *ngFor="let loc of study()?.locations">
+                                <mat-icon matListIcon>place</mat-icon>
+                                <div matLine>{{ loc }}</div>
+                            </span>
+                        </ng-container>
+                        <ng-template #noLocs>—</ng-template>
+                    </mat-card-content>
+                </mat-card>
+
+                <!-- Patrocinador -->
+                <mat-card class="lg:col-span-2">
+                    <mat-card-header>
+                        <mat-card-title>Información del patrocinador</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <span class="item-timeline" *ngIf="study()?.sponsor">
+                            <mat-icon matListIcon>business</mat-icon>
+                            <div matLine>Lead sponsor: {{ study()?.sponsor }}</div>
+                        </span>
+                    </mat-card-content>
+                </mat-card>
+
+            </section>
+
+        </section>
+
+        <div class="mt-4 button-back">
+            <button mat-raised-button color="primary" (click)="back()">
+                <mat-icon>arrow_back</mat-icon>
+                Volver a la pantalla principal
+            </button>
+        </div>
+    </ng-template>
+</div>

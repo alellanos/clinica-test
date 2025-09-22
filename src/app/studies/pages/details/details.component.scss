@@ -1,0 +1,38 @@
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+
+    .item-timeline {
+        display: flex;
+        padding: 16px;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .content-data-person {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .content-responsive  {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+
+            @media (min-width: 768px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    }
+
+    .button-back{
+        text-align: center;
+    }
+
+    .content-padding{
+        padding: 16px;
+    }
+
+}
