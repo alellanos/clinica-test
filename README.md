@@ -20,6 +20,6 @@ Al dar click en el cuerpo de la card, nos dirige a la view de los detalles, adem
 1. Clonar el repositorio:
    git clone https://github.com/alellanos/clinica-test.git
    cd clinical-test
-2. checkout bran Develop
+2. checkout branch Develop
 3. npm i
 4. ng serve
